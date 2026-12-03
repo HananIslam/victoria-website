@@ -57,7 +57,7 @@
       "honorificPrefix": "Dr.",
       "jobTitle": "Cognitive Equity Strategist",
       "url": "https://www.victoriaverlezza.com/",
-      "image": "https://www.victoriaverlezza.com/photos/victoria-portrait.jpg",
+      "image": "https://www.victoriaverlezza.com/photos/victoria-headshot.jpg",
       "email": "Victoria@victoriaverlezzaphd.com",
       "address": {
         "@type": "PostalAddress",
@@ -137,7 +137,7 @@
   .hero-media{position:relative; justify-self:end; width:100%; max-width:26rem; margin:0}
   .portrait-wrap{position:relative}
   .portrait{position:relative; aspect-ratio:4/5; border-radius:999px 999px 26px 26px; overflow:hidden; background:#CDB892; box-shadow:inset 0 0 0 1px rgba(30,27,24,.12)}
-  .portrait img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:62% 18%; display:block}
+  .portrait img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 30%; display:block}
   .portrait::after{content:""; position:absolute; inset:0; border-radius:inherit; box-shadow:inset 0 0 0 1px rgba(30,27,24,.08); pointer-events:none}
   .stamp{position:absolute; left:-2.2rem; bottom:1.4rem; width:7.6rem; height:7.6rem; border-radius:50%; background:var(--ink); color:var(--paper); display:grid; place-items:center; box-shadow:0 12px 30px -14px rgba(30,27,24,.6); z-index:1}
   .stamp svg{width:100%; height:100%; animation:spin 26s linear infinite; will-change:transform}
@@ -267,6 +267,9 @@
   .svc-feature .btn{align-self:flex-start; background:var(--paper); color:var(--ink); border-color:var(--paper)}
   .svc-feature .btn:hover{background:var(--ink); color:var(--paper); border-color:var(--ink)}
   .svc-stack{display:grid; gap:1.1rem}
+  .svc-stack .svc-tile{display:flex; flex-direction:column; align-items:flex-start}
+  .svc-stack .svc-tile .svc-photo{align-self:stretch}
+  .svc-stack .svc-tile .text-link{margin-top:auto}
   .svc-tile{border:1.5px solid color-mix(in srgb, var(--paper) 28%, transparent); border-radius:8px 22px 8px 22px; padding:1.4rem 1.35rem; background:color-mix(in srgb, var(--paper) 4%, transparent)}
   .svc-tile.ochre{background:var(--ochre); color:var(--ink); border-color:var(--ochre)}
   .svc-tile h3{font-family:var(--font-display); font-size:1.55rem; margin:0 0 .5rem; font-weight:600}
@@ -340,6 +343,37 @@
   .ideas-prose{font-family:var(--font-display); font-size:clamp(1.35rem,2.4vw,1.75rem); line-height:1.45; font-weight:400; max-width:36rem; color:var(--ink); font-variation-settings:"SOFT" 40, "WONK" 0}
   .ideas-prose a{color:var(--coral-deep); font-weight:600; text-decoration:underline; text-decoration-thickness:.08em; text-underline-offset:.16em}
   .ideas-prose a:hover{color:var(--ink)}
+  main > section.ideas, main > section.about{min-height:0}
+
+  /* Newsletter band */
+  main > section.letter{min-height:0; display:block}
+  .letter{position:relative; z-index:1; padding:clamp(2.75rem,6vw,4.5rem) 0; background:var(--ochre); color:var(--ink)}
+  .letter-grid{display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr); gap:clamp(1.75rem,5vw,4.5rem); align-items:center}
+  .letter-kicker{margin:0 0 .5rem; font-size:.8rem; letter-spacing:.14em; text-transform:uppercase; font-weight:700}
+  .letter h2{position:relative; z-index:0; margin:0 0 .8rem; font-family:var(--font-display); font-weight:500; font-size:clamp(2.3rem,5vw,3.9rem); line-height:1.04; letter-spacing:-.03em; font-variation-settings:"SOFT" 30, "WONK" 0, "opsz" 144}
+  .letter h2 em{font-style:normal; position:relative; display:inline-block}
+  .letter h2 .different{font-style:italic; font-weight:400; font-variation-settings:"SOFT" 100, "WONK" 1, "opsz" 144}
+  .letter h2 .design::before{content:""; position:absolute; z-index:-1; left:-.06em; right:-.06em; top:.36em; bottom:.04em; background:var(--paper); transform:skewX(-6deg) rotate(-1deg); border-radius:.12em .3em .1em .35em}
+  .letter-copy p:last-child{margin:0; max-width:31rem; font-size:1.12rem}
+  .letter-form label{display:block; font-weight:700; font-size:1.05rem; margin:0 0 .5rem}
+  .letter-row{display:flex; flex-wrap:wrap; gap:.6rem}
+  .letter-form input{flex:1 1 13rem; min-width:0; font:inherit; font-size:1.08rem; padding:.85rem 1.05rem; border:2px solid var(--ink); border-radius:var(--radius); background:#fff; color:var(--ink)}
+  .letter-form input:focus-visible{outline:3px solid var(--ink); outline-offset:2px}
+  .letter-form .btn{flex:0 0 auto; justify-content:center; padding:1rem 1.5rem; background:var(--ink); border-color:var(--ink); color:var(--paper)}
+  .letter-form .btn:hover{background:var(--coral-deep); border-color:var(--coral-deep); color:#fff}
+  .letter-form .btn[aria-disabled="true"]{background:var(--ink-2); border-color:var(--ink-2); cursor:progress; transform:none}
+  .letter-error{margin:.6rem 0 0; font-weight:700}
+  .letter-error:empty{margin:0}
+  .letter-fine{margin:.8rem 0 0; font-size:.98rem}
+  .letter-fine a{color:inherit; font-weight:700; text-underline-offset:.18em}
+  .letter-done{border-left:5px solid var(--ink); padding:.2rem 0 .2rem 1.25rem}
+  .letter-done h3{font-family:var(--font-display); font-weight:500; font-size:1.7rem; line-height:1.15; margin:0 0 .5rem}
+  .letter-done p{margin:0 0 .6rem}
+  .letter-done p:last-child{margin:0}
+  .letter-done:focus{outline:3px solid var(--ink); outline-offset:8px}
+  .letter :focus-visible{outline-color:var(--ink)}
+  @media (max-width:820px){.letter-grid{grid-template-columns:minmax(0,1fr)}}
+  @media (max-width:560px){.letter-form input, .letter-form .btn{flex:1 1 100%}}
   .ideas-rail{border-left:1.5px solid var(--line); padding-left:1.4rem}
   .ideas-rail p{margin:0 0 1rem; font-size:.85rem; letter-spacing:.12em; text-transform:uppercase; font-weight:700; color:var(--coral-deep)}
   .ideas-rail ol{margin:0; padding:0; list-style:none; display:grid; gap:.85rem}
@@ -568,7 +602,7 @@
       <figure class="hero-media">
         <div class="portrait-wrap">
           <div class="portrait">
-            <img src="photos/victoria-portrait.jpg" alt="Dr. Victoria Verlezza standing on a beach at golden hour, smiling" width="960" height="1200" fetchpriority="high" decoding="async">
+            <img src="photos/victoria-headshot.jpg" alt="Dr. Victoria Verlezza smiling by the ocean, wearing a green top" width="1200" height="1500" fetchpriority="high" decoding="async">
           </div>
           <div class="stamp decor" aria-hidden="true">
             <svg viewBox="0 0 120 120">
@@ -623,9 +657,13 @@
           <input id="assess-email" name="email" type="email" autocomplete="email" required placeholder="jane@example.com" inputmode="email">
           <p class="field-error" id="assess-email-error" role="alert">Please enter a valid email address.</p>
         </div>
-        <div class="field field--check">
-          <input id="assess-optin" name="optin" type="checkbox" value="1">
-          <label for="assess-optin">Yes, email me my results and a short series of tips from Dr. Vee. Unsubscribe anytime.</label>
+        <div class="consent" data-consent>
+          <div class="consent__inner">
+            <div class="field field--check">
+              <input id="assess-optin" name="optin" type="checkbox" value="1">
+              <label for="assess-optin">Yes, email me my results and a short series of tips from Dr. Vee. Unsubscribe anytime.</label>
+            </div>
+          </div>
         </div>
         <div class="field" aria-hidden="true" style="position:absolute;left:-9999px;height:0;overflow:hidden">
           <label for="assess-hp">Leave blank</label>
@@ -814,6 +852,33 @@
     </div>
   </section>
 
+  <section class="letter" id="newsletter" aria-labelledby="letter-heading">
+    <div class="wrap letter-grid">
+      <div class="letter-copy">
+        <p class="letter-kicker">The Friday letter</p>
+        <h2 id="letter-heading"><em class="different">Different</em> By <em class="design">Design</em></h2>
+        <p>A weekly letter on inclusive leadership from Dr. Victoria Verlezza. Three practical things to try at work that week.</p>
+      </div>
+      <div>
+        <!-- Same Kit form as /newsletter. The number in the action is the Kit form ID. -->
+        <form class="letter-form" action="https://app.kit.com/forms/10217804/subscriptions" method="post" data-newsletter-form data-newsletter-done="letter-done">
+          <label for="letter-email">Your email address</label>
+          <div class="letter-row">
+            <input id="letter-email" name="email_address" type="email" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" required aria-describedby="letter-error letter-fine">
+            <button class="btn" type="submit">Send me the letter</button>
+          </div>
+          <p class="letter-error" id="letter-error" role="alert" data-newsletter-error></p>
+          <p class="letter-fine" id="letter-fine">Free, every Friday. Unsubscribe anytime. <a href="/newsletter">More about the letter</a></p>
+        </form>
+        <div class="letter-done" id="letter-done" role="group" aria-labelledby="letter-done-title" tabindex="-1" hidden>
+          <h3 id="letter-done-title">Thank you. Please check your inbox.</h3>
+          <p>If there’s an email asking you to confirm, open it and confirm. That puts you on the list. If you can’t find it, try your spam folder.</p>
+          <p>Already subscribed? You’re all set. You’ll still get just one copy each Friday.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="products" id="products" aria-labelledby="products-heading">
     <div class="wrap">
       <div class="products-top">
@@ -996,6 +1061,7 @@
         <li><a href="#coaching">Coaching</a></li>
         <li><a href="#ideas">Ideas</a></li>
         <li><a href="/assessment">Assessment</a></li>
+        <li><a href="#newsletter">Newsletter</a></li>
         <li><a href="#products">Products</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
@@ -1442,5 +1508,6 @@
 </script>
 <script src="/assets/site.js" defer></script>
 <script src="/assets/assessment-start.js" defer></script>
+<script src="/assets/newsletter.js" defer></script>
 </body>
 </html>

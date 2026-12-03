@@ -222,8 +222,18 @@ body.is-modal-open{overflow:hidden}
 }
 
 /* Email-series opt-in checkbox on assessment forms (unticked by default). */
-.field--check{display:flex; align-items:flex-start; gap:.6rem}
-.field--check input[type="checkbox"]{width:1.2rem; height:1.2rem; flex:0 0 auto; margin:.2rem 0 0; padding:0; accent-color:var(--ink); box-shadow:none}
+.field--check{display:flex; align-items:flex-start; gap:.7rem; padding:.75rem .85rem; border-radius:12px; background:var(--paper-2)}
+.field--check input[type="checkbox"]{width:1.3rem; height:1.3rem; flex:0 0 auto; margin:.1rem 0 0; padding:0; accent-color:var(--ink); box-shadow:none; cursor:pointer}
 .field--check input[type="checkbox"]:focus-visible{outline:3px solid var(--focus, #1F5F5B); outline-offset:2px}
-.field--check label{margin:0; font-weight:400; font-size:.92rem; line-height:1.45}
+.field--check label{margin:0; font-weight:400; font-size:.95rem; line-height:1.45; cursor:pointer}
+.assessment-form .field--check label{color:var(--ink)}
+.start-panel .assessment-form .field--check{background:color-mix(in srgb, var(--paper) 10%, transparent)}
+.start-panel .assessment-form .field--check label{color:var(--paper)}
 .start-panel .assessment-form .field--check input[type="checkbox"]{accent-color:var(--ochre)}
+.start-panel .assessment-form .field--check input[type="checkbox"]:focus-visible{outline-color:var(--ochre)}
+
+/* The opt-in opens once name and email are filled in (assessment-start.js adds
+   .is-collapsed). Without JavaScript it is simply always shown. */
+.consent{display:grid; grid-template-rows:1fr; transition:grid-template-rows .4s var(--ease), opacity .3s ease .08s, visibility 0s}
+.consent__inner{overflow:hidden; min-height:0}
+.consent.is-collapsed{grid-template-rows:0fr; opacity:0; visibility:hidden}

@@ -197,6 +197,26 @@
     var submit = form.querySelector('button[type="submit"]');
     if (!nameInput || !emailInput || !submit) return;
 
+    // Email-series opt-in: stays folded away until name and email are filled in,
+    // then opens and stays open. Hidden means out of the tab order as well.
+    var consent = form.querySelector('[data-consent]');
+    function detailsReady() {
+      return Boolean((nameInput.value || '').trim()) && emailOk.test(normalizeEmail(emailInput.value));
+    }
+    /* Returns true only when this call opened it. */
+    function syncConsent() {
+      if (!consent || !consent.classList.contains('is-collapsed') || !detailsReady()) return false;
+      consent.classList.remove('is-collapsed');
+      return true;
+    }
+    if (consent && !detailsReady()) consent.classList.add('is-collapsed');
+    ['input', 'change', 'blur'].forEach(function (type) {
+      nameInput.addEventListener(type, syncConsent);
+      emailInput.addEventListener(type, syncConsent);
+    });
+    // Values restored by the browser (back button, autofill) may arrive without events.
+    window.addEventListener('pageshow', syncConsent);
+
     var idleHtml = submit.innerHTML;
     var busy = false;
     var busyTimer = null;
@@ -227,6 +247,14 @@
       var emailBad = !email || !emailOk.test(email);
       setInvalid(emailInput, emailBad); if (emailBad) ok = false;
       if (!ok) { (nameInput.getAttribute('aria-invalid') ? nameInput : emailInput).focus(); return; }
+
+      // Details arrived without the opt-in ever showing (silent autofill): show it
+      // and wait for one more press, so the choice is never skipped unseen.
+      if (syncConsent()) {
+        var box = consent.querySelector('input[type="checkbox"]');
+        if (box) box.focus();
+        return;
+      }
 
       // Bots fill hidden fields; people don't. Silent no-op (no "stuck" busy state).
       if (honeypot && (honeypot.value || '').trim()) return;
@@ -268,6 +296,6 @@
     }
   }
 
-  document.querySelectorAll('form[data-assessment-form]').forEach(wireForm);
   prefillFromUrl();
+  document.querySelectorAll('form[data-assessment-form]').forEach(wireForm);
 })();
