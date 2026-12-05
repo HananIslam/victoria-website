@@ -210,7 +210,7 @@
   .assessment-more .text-link{color:var(--ochre)}
   .assessment-more .text-link:hover{color:var(--paper)}
   @media (max-width:820px){
-    .assessment-grid{grid-template-columns:1fr; gap:1.5rem; align-items:stretch; width:min(1040px, 100% - 1.5rem)}
+    .assessment-grid{grid-template-columns:1fr; gap:1.5rem; align-items:stretch; width:min(1040px, 100% - 2.5rem)}
     .assessment-form{padding:1.2rem 1.1rem 1.05rem; border-radius:16px}
   }
 
@@ -285,6 +285,7 @@
     .svc-feature, .svc-tile{border-radius:20px; padding:1.35rem 1.2rem}
     .philosophy-quote{font-size:clamp(1.85rem, 9.5vw, 2.8rem)}
     .philosophy-quote .l2{padding-left:0}
+    .philosophy .philosophy-quote, .philosophy .philosophy-foot{width:min(1100px, 100% - 2.5rem)}
     .philosophy{padding:clamp(2.8rem, 9vw, 4rem) 0}
     .t-controls{gap:.75rem}
     .t-nav{width:100%; justify-content:space-between}
@@ -339,7 +340,7 @@
   /* Ideas: prose with links woven in (light after dark testimonials) */
   .ideas{position:relative; z-index:1; padding:clamp(4rem,9vw,6.5rem) 0; background:var(--paper); color:var(--ink)}
   .ideas-layout{display:grid; grid-template-columns:minmax(0,1.4fr) minmax(0,.7fr); gap:clamp(2rem,5vw,4rem); align-items:start}
-  .ideas h2{font-family:var(--font-display); font-weight:500; font-size:clamp(2.1rem,4vw,3.1rem); margin:0 0 1.2rem; letter-spacing:-.02em}
+  .ideas h2{font-family:var(--font-display); font-weight:500; font-size:clamp(2.1rem,4vw,3.1rem); line-height:1.12; margin:0 0 1.2rem; letter-spacing:-.02em}
   .ideas-prose{font-family:var(--font-display); font-size:clamp(1.35rem,2.4vw,1.75rem); line-height:1.45; font-weight:400; max-width:36rem; color:var(--ink); font-variation-settings:"SOFT" 40, "WONK" 0}
   .ideas-prose a{color:var(--coral-deep); font-weight:600; text-decoration:underline; text-decoration-thickness:.08em; text-underline-offset:.16em}
   .ideas-prose a:hover{color:var(--ink)}
@@ -386,7 +387,7 @@
   .products{position:relative; z-index:1; padding:clamp(3.5rem,8vw,6rem) 0; background:var(--ink); color:var(--paper); justify-content:flex-start; padding-top:clamp(3.5rem,8vw,5rem); padding-bottom:clamp(3.5rem,8vw,5rem)}
   .products-top{display:flex; flex-wrap:wrap; gap:1rem 2rem; justify-content:space-between; align-items:end; margin-bottom:clamp(1.8rem,3vw,2.5rem)}
   .products-top > div{max-width:36rem}
-  .products-top h2{font-family:var(--font-display); font-weight:500; font-size:clamp(2.1rem,4vw,3rem); margin:0 0 .7rem; letter-spacing:-.02em; color:var(--paper)}
+  .products-top h2{font-family:var(--font-display); font-weight:500; font-size:clamp(2.1rem,4vw,3rem); line-height:1.12; margin:0 0 .7rem; letter-spacing:-.02em; color:var(--paper)}
   .products-top p{margin:0; color:color-mix(in srgb, var(--paper) 72%, transparent); font-size:1.08rem}
   .products-top .btn-ghost{color:var(--paper); border-color:color-mix(in srgb, var(--paper) 45%, transparent)}
   .products-top .btn-ghost:hover{background:var(--paper); color:var(--ink); border-color:var(--paper)}
@@ -576,6 +577,7 @@
       <li><a href="#coaching">Coaching</a></li>
       <li><a href="#ideas">Ideas</a></li>
       <li><a href="/assessment">Assessment</a></li>
+      <li class="nav-more"><a href="/newsletter">Newsletter</a></li>
       <li class="nav-cta"><a class="btn btn-primary" href="#contact">Work with Dr. Vee</a></li>
     </ul>
     <a class="btn btn-primary" href="#contact">Work with Dr. Vee</a>

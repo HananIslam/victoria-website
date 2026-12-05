@@ -108,9 +108,16 @@
 
   @media (max-width:820px){
     .n-hero-grid, .n-inside-grid, .n-who-grid{grid-template-columns:minmax(0,1fr)}
-    .n-portrait{max-width:13rem}
+    .n-who-grid{gap:1.5rem}
+    .n-portrait{max-width:13rem; margin-inline:auto}
+    .n-who blockquote{text-align:center; margin-bottom:1.3rem}
+    .n-who-copy > p{margin-inline:auto}
+    .n-actions{flex-direction:column; align-items:stretch; text-align:center}
+    .n-actions .btn{justify-content:center}
   }
   @media (max-width:560px){
+    .n-hero{padding-bottom:2.5rem}
+    .n-inside, .n-who{padding:2.5rem 0}
     .n-form input, .n-form .btn{flex:1 1 100%}
     .n-try{border-radius:20px}
   }
@@ -131,6 +138,7 @@
       <li><a href="/#coaching">Coaching</a></li>
       <li><a href="/#ideas">Ideas</a></li>
       <li><a href="/assessment">Assessment</a></li>
+      <li class="nav-more"><a href="/newsletter" aria-current="page">Newsletter</a></li>
       <li class="nav-cta"><a class="btn btn-primary" href="/#contact">Work with Dr. Vee</a></li>
     </ul>
     <a class="btn btn-primary" href="/#contact">Work with Dr. Vee</a>
